@@ -48,12 +48,17 @@ see /data/adb/service.d/10-stop-gammapad.sh):
   Home button -> HOME
   RC button   -> RECENTS
   AYA button  -> notification shade
-  dots button -> nothing (produces no input event)
+  dots button -> notification shade
 
-The keylayout is /data/system/devices/keylayout/Vendor_0001_Product_0001.kl.
-To restore GammaOS's own button handling: delete that file and
+Keylayouts:
+  /data/system/devices/keylayout/Vendor_0001_Product_0001.kl  (gpio buttons)
+      key 753 HOME / key 754 NOTIFICATION / key 760 APP_SWITCH
+  /data/system/devices/keylayout/Vendor_4001_Product_0428.kl  (AYANEO pad)
+      copy of Generic.kl with: key 316 NOTIFICATION  (dots = BTN_MODE)
+
+To restore GammaOS's own button handling: delete both keylayout files and
 10-stop-gammapad.sh, then reboot (the ABXY swap / Edit Mappings tiles come
-back, but Home/RC/AYA stop working).
+back, but Home/RC/AYA/dots stop working).
 
 RETROARCH HOTKEYS
 -----------------
