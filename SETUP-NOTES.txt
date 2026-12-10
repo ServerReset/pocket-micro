@@ -1,0 +1,77 @@
+POCKET MICRO - FINAL SETUP
+==========================
+
+SYSTEM
+  GammaOS Next v1 Full, Android 13, rooted (Magisk).
+  Home: Daijisho. 31 nonessential packages disabled, all reversible:
+      C:\PocketMicro\REENABLE-BLOAT.bat
+  Performance: Normal (stock). Fan: off, so it stays quiet.
+  Stay-awake-while-plugged-in: off.
+
+EMULATORS INSTALLED
+  RetroArch 64 (152 cores), PPSSPP 1.19.2, DraStic, Flycast,
+  M64Plus FZ, Dolphin 2609b, DuckStation (beta), NetherSX2 2.2n,
+  Azahar 2127.0.1, DroidDeck 0.7.11.
+
+WORKING / TESTED (game booted and rendered)
+  GBA ......... RetroArch mGBA         (Apotris)
+  GB/GBC ...... RetroArch Gambatte     (Dangan GB)
+  SNES ........ RetroArch Snes9x       (Dottie Flowers)
+  Genesis ..... RetroArch Genesis+     (Old Towers)
+  NES ......... RetroArch Nestopia     (bobl)
+  PS1 ......... RetroArch PCSX-ReARMed (HLE, no BIOS needed)
+  PICO-8 ...... RetroArch fake-08      (Celeste X)
+  PSP ......... PPSSPP, Vulkan 2x      (Hot Shots Golf demo)
+  NDS ......... DraStic                (Pokemon D/P demo)
+  N64 ......... M64Plus FZ             (AeroGauge demo)
+  Dreamcast ... Flycast                (Hyper Final Fight 3)
+  GameCube .... Dolphin, GL, 1x        (GTS test suite)
+  Wii ......... Dolphin                (GTS Wii homebrew; no retail Wii disc tested)
+
+GAMECUBE / WII CONTROLS (mapped and verified on screen)
+  A/B/X/Y .... face buttons
+  Z .......... R1
+  Start ...... Start
+  Stick ...... left analog stick
+  L .......... L1 (analog L2)
+  R .......... R2 (analog)
+  C-Stick, D-Pad: use the on-screen overlay. Dolphin 2609b ignores C Stick
+  bindings on this device, so the overlay supplies them. In game:
+  Back -> "Overlay Controls" hides/shows it.
+  Remap later: Dolphin Settings -> search "Device" ->
+  "GameCube Controller 1" -> the three-dot button on a row ->
+  Configure Input (the Expression box takes `Button A` style names).
+
+DAIJISHO
+  Platforms added and synced: GameCube (1 item), Wii (1 item).
+  Also present: PlayStation 2, Nintendo 3DS, Saturn (empty until you add games).
+  Defaults: GBA=mGBA, PS1=PCSX-ReARMed, PSP=PPSSPP, NDS=DraStic,
+  N64=M64Plus FZ, DC=Flycast, GC/Wii=Dolphin, PS2=NetherSX2, 3DS=Azahar,
+  Saturn=RetroArch Yaba.
+  Drop games in /sdcard/ROMs/<system>, then open the platform ->
+  "+ Paths" -> SYNC. New platforms need that SYNC once.
+
+BIOS / SYSTEM FILES (the only thing left, and it needs your dumps)
+  Put the files you dumped from your own consoles in
+      C:\PocketMicro\BIOS\
+  then run  7-BIOS.bat  (or START-HERE.bat -> [7] BIOS).
+  It copies them to every place the emulators look and verifies:
+
+      scph5501.bin  -> DuckStation + RetroArch (PS1)
+      scph70012.bin -> NetherSX2 (PS2)
+      sega_101.bin  -> RetroArch (Saturn)
+      dc_boot.bin / dc_flash.bin -> Flycast (optional)
+      aes_keys.txt  -> Azahar (3DS), plus a 'sysdata' folder from your 3DS
+
+  PS1 already plays now through RetroArch without a BIOS. PS2, Saturn and
+  3DS stay locked until their files are there.
+
+DROIDDECK
+  Installed and working up to the Steam login screen. Open it and scan the
+  QR with your phone to sign in - that part needs your account.
+
+BACKUPS
+  C:\PocketMicro\backups\20261126-final   (RetroArch, ROMs, PSP,
+      Dolphin config incl. the controller map, Daijisho database,
+      DuckStation settings)
+  /share/projects/pocket-micro/backups/20261126   (same configs, on the Pi)

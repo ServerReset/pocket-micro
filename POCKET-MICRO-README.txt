@@ -1,0 +1,75 @@
+POCKET MICRO - SETUP NOTES
+=====================
+Device: AYANEO Pocket Micro / GammaOS Next (Android 13 GSI) / Magisk root
+Date:   2026-12-09
+
+WHERE TO PUT ROMs
+-----------------
+Put game files in /sdcard/ROMs/<system>/ using these folder names:
+
+  nes          Nintendo Entertainment System      snes         Super Nintendo
+  gb           Game Boy                          gbc          Game Boy Color
+  gba          Game Boy Advance                 n64          Nintendo 64
+  nds          Nintendo DS                      psp          PlayStation Portable
+  psx          PlayStation                       dreamcast    Sega Dreamcast
+  gc           GameCube                          wii          Wii
+  genesis      Sega Genesis/Mega Drive           mastersystem Sega Master System
+  gamegear     Sega Game Gear                    ngpc         NeoGeo Pocket Color
+  pico8        PICO-8
+
+Also ready (added 2026-12-09, drop ROMs in the matching /sdcard/ROMs folder):
+  3do amstradcpc arcade atari2600 atari5200 atari7800 atarilynx colecovision
+  c64 amiga intellivision msx videopac (Odyssey 2) virtualboy pcengine
+  pcenginecd vectrex wonderswan zxspectrum zx81
+
+From a computer with adb:
+  adb connect 192.168.86.177:5555
+  adb push game.zip /sdcard/ROMs/nes/
+
+Or from the homelab hub: /share/tools/pocket-push.sh nes game.zip
+
+After adding ROMs, open Daijishou and refresh/sync the platform
+(Library page -> Refresh ROMs) so the game shows up.
+
+HOW GAMES START
+---------------
+Power on -> Daijishou launcher -> platform -> game -> A (or tap).
+The game boots directly in its emulator (RetroArch for most systems,
+DraStic for DS, PPSSPP for PSP, Flycast for Dreamcast, Dolphin for GC/Wii,
+AetherSX2 for PS2, Azahar for 3DS).
+
+CONTROLS
+--------
+A/B/X/Y, L1/R1, L2/R2 (analog triggers), L3/R3 stick clicks, D-pad and both
+sticks are standard gamepad inputs. SE = Select, ST = Start.
+The AYANEO button goes Home (small helper daemon).
+
+Home / RC / dots buttons are handled by GammaOS's gammapad daemon and can
+only send Back / Menu / All-apps. Change them in the Quick Settings tile
+"Edit Mappings" (file: /data/GammaPad/MAPPINGS).
+
+RETROARCH HOTKEYS
+-----------------
+  SE + START   open/close menu
+  SE + L3      exit RetroArch
+  SE + R2      save state       SE + L2   load state
+  SE + R1      fast forward     SE + Y    screenshot
+
+USEFUL QUICK SETTINGS TILES
+--------------------------
+Performance Mode (Max / Normal / Power Save), Fan, Deep Sleep,
+USB Controller switch (off = MTP over USB), ABXY swap, Edit Mappings.
+
+ADB
+---
+adb connect 192.168.86.177:5555    (always on, no cable needed)
+adb shell                         (root: su -c ...)
+
+TROUBLESHOOTING
+---------------
+- Sticks drift?      Analog Calibrator app (GammaAnalog)
+- Game won't start?  Check the ROM extension matches the system.
+- Emulator menu?     RetroArch: SE+START.
+- Stuck button map?  /data/GammaPad/MAPPINGS (stock backup: MAPPINGS.stock)
+
+Full docs: /share/projects/pocket-micro on the homelab hub.
