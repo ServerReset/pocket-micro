@@ -60,6 +60,19 @@ To restore GammaOS's own button handling: delete both keylayout files and
 10-stop-gammapad.sh, then reboot (the ABXY swap / Edit Mappings tiles come
 back, but Home/RC/AYA/dots stop working).
 
+RESTORING TO STANDARD SOFTWARE
+------------------------------
+1) Buttons only:
+   adb shell su -c 'rm -f /data/system/devices/keylayout/Vendor_0001_Product_0001.kl \
+     /data/system/devices/keylayout/Vendor_4001_Product_0428.kl \
+     /data/adb/service.d/10-stop-gammapad.sh' && adb reboot
+2) Launcher/emulator configs: restore the Daijishou DB from
+   /sdcard/dj-backup-20261208.db (see the RESTORE.md in the GitHub repo).
+3) Clean GammaOS reinstall: re-flash the GammaOS image with fastboot.
+4) Factory AYANEO software: SP Flash Tool with the AYANEO package
+   (GUIDE.md section 11.3 / firmware/stock-flashing-tutorial.txt).
+Full details: https://github.com/ServerReset/pocket-micro -> RESTORE.md
+
 RETROARCH HOTKEYS
 -----------------
   SE + START   open/close menu
