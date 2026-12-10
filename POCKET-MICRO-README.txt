@@ -51,8 +51,12 @@ see /data/adb/service.d/10-stop-gammapad.sh):
   dots button -> notification shade
 
 Keylayouts:
-  /data/system/devices/keylayout/Vendor_0001_Product_0001.kl  (gpio buttons)
-      key 753 HOME / key 754 NOTIFICATION / key 760 APP_SWITCH
+  /data/system/devices/keylayout/Vendor_0001_Product_0001.kl
+      This device id is shared by gpio_keys and mtk-pmic-keys (power,
+      volume up), so the file is a full copy of Generic.kl with these
+      lines changed/added: key 753 HOME / key 754 NOTIFICATION /
+      key 760 APP_SWITCH. Never reduce it to just those three lines or
+      the power button and Volume Up stop working.
   /data/system/devices/keylayout/Vendor_4001_Product_0428.kl  (AYANEO pad)
       copy of Generic.kl with: key 316 NOTIFICATION  (dots = BTN_MODE)
 
