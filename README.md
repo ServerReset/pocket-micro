@@ -33,6 +33,9 @@ pick-up-and-play emulation, and how to put it back to anything standard.
 | **[RESTORE.md](RESTORE.md)** | How to go back: buttons, configs, clean GammaOS reinstall, AYANEO stock firmware. |
 | [device-config/](device-config/) | The live keylayouts and boot script that make the extra buttons work. |
 
+On the device itself the documentation is at `/sdcard/POCKET-MICRO-README.txt`
+and can be opened from Daijishou through the **Docs** platform.
+
 ## History - how the device was built
 
 These are the field-guide documents written for flashing GammaOS Next onto the
