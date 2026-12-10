@@ -97,4 +97,8 @@ TROUBLESHOOTING
 - Emulator menu?     RetroArch: SE+START.
 - Stuck button map?  /data/GammaPad/MAPPINGS (stock backup: MAPPINGS.stock)
 
+This file is also readable from the launcher: Daijishou -> DOCS platform
+(any .txt in /sdcard/Docs appears there).
+
 Full docs: /share/projects/pocket-micro on the homelab hub.
+Online: https://github.com/ServerReset/pocket-micro
