@@ -42,11 +42,18 @@ CONTROLS
 --------
 A/B/X/Y, L1/R1, L2/R2 (analog triggers), L3/R3 stick clicks, D-pad and both
 sticks are standard gamepad inputs. SE = Select, ST = Start.
-The AYANEO button goes Home (small helper daemon).
 
-Home / RC / dots buttons are handled by GammaOS's gammapad daemon and can
-only send Back / Menu / All-apps. Change them in the Quick Settings tile
-"Edit Mappings" (file: /data/GammaPad/MAPPINGS).
+Extra buttons (GammaPad daemon is disabled so Android sees them directly,
+see /data/adb/service.d/10-stop-gammapad.sh):
+  Home button -> HOME
+  RC button   -> RECENTS
+  AYA button  -> notification shade
+  dots button -> nothing (produces no input event)
+
+The keylayout is /data/system/devices/keylayout/Vendor_0001_Product_0001.kl.
+To restore GammaOS's own button handling: delete that file and
+10-stop-gammapad.sh, then reboot (the ABXY swap / Edit Mappings tiles come
+back, but Home/RC/AYA stop working).
 
 RETROARCH HOTKEYS
 -----------------

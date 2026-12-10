@@ -1,0 +1,5 @@
+# Extra buttons on the Pocket Micro (gpio_keys), used directly by Android
+# while gammapad is stopped. Home=753, AYA=754, RC=760, dots emits nothing.
+key 753   HOME
+key 754   NOTIFICATION
+key 760   APP_SWITCH
